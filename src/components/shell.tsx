@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { scopeForPath, categorizedWave, faNum, faRaw } from "@/lib/seo";
 import { PAY } from "@/lib/pay";
 import { usePulse, writeMeta } from "@/lib/pulse";
+import { AGENT_EVENT, instagramAction, loadRuns, saveRun, shouldRun } from "@/lib/instagram-agent";
 
 const NAV = [
   { to: "/", label: "خانه" },
@@ -40,6 +41,28 @@ export function PulseEngine() {
     return () => window.clearInterval(id);
   }, [pathname, apply]);
 
+  useEffect(() => {
+    const pass = () => {
+      if (document.visibilityState === "hidden" || navigator.onLine === false) return;
+      const now = Date.now();
+      const slot = Math.floor(now / 100_000);
+      const scope = scopeForPath(pathname, slot);
+      if (!shouldRun(loadRuns()[0]?.at ?? null, now)) return;
+      const action = instagramAction(scope.service.name, scope.place.name, slot, now);
+      if (!action) return;
+      saveRun(action);
+      writeMeta("royalfam-ig-caption", action.caption);
+      window.dispatchEvent(new Event(AGENT_EVENT));
+    };
+    pass();
+    window.addEventListener("online", pass);
+    document.addEventListener("visibilitychange", pass);
+    return () => {
+      window.removeEventListener("online", pass);
+      document.removeEventListener("visibilitychange", pass);
+    };
+  }, [pathname]);
+
   return null;
 }
 
@@ -50,13 +73,21 @@ export function PulseStrip() {
   const ready = usePulse((state) => state.ready);
   const scope = scopeForPath(pathname, slot);
   const phrase = categorizedWave(scope.place, slot)[0]?.lines[0]?.phrase;
+  const [caption, setCaption] = useState("");
   const width = ready ? `${left}%` : "100%";
+
+  useEffect(() => {
+    const read = () => setCaption(loadRuns()[0]?.caption ?? "");
+    read();
+    window.addEventListener(AGENT_EVENT, read);
+    return () => window.removeEventListener(AGENT_EVENT, read);
+  }, []);
 
   return (
     <div className="border-b border-line bg-card">
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2 text-sm">
         <span className="shrink-0 font-semibold text-wine">نبض</span>
-        <span className="min-w-0 flex-1 truncate text-muted">{phrase}</span>
+        <span className="min-w-0 flex-1 truncate text-muted">{caption || phrase}</span>
         <span className="shrink-0 text-ink">{ready ? `${faNum(left)} ثانیه` : "هر ۱۰۰ ثانیه"}</span>
       </div>
       <div className="h-1 bg-line" aria-hidden="true">

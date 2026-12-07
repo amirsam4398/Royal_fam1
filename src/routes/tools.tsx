@@ -29,7 +29,7 @@ function ToolsPage() {
   const chosen = PAID_PLANS.find((item) => item.id === plan) ?? PAID_PLANS[0];
   const ready = shopReady(shop);
   const pack = useMemo(() => (ready ? contentPack(shop, chosen.days) : null), [shop, chosen.days, ready]);
-  const pay = paymentText({ name: buyer || shop.name, subject: ` ){chosen.name} برای ${shop.name || "سالن"}`, amount: chosen.price });
+  const pay = paymentText({ name: buyer || shop.name, subject: `${chosen.name} برای ${shop.name || "سالن"}`, amount: chosen.price });
 
   return (
     <Shell>

@@ -14,6 +14,7 @@ import { Route as AnalyzeRouteImport } from './routes/analyze'
 import { Route as CoverageRouteImport } from './routes/coverage'
 import { Route as DeskRouteImport } from './routes/desk'
 import { Route as DirectoryRouteImport } from './routes/directory'
+import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as PackagesRouteImport } from './routes/packages'
 import { Route as PulseRouteImport } from './routes/pulse'
 import { Route as RequestRouteImport } from './routes/request'
@@ -46,6 +47,11 @@ const DeskRoute = DeskRouteImport.update({
 const DirectoryRoute = DirectoryRouteImport.update({
   id: '/directory',
   path: '/directory',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsRoute = ToolsRouteImport.update({
+  id: '/tools',
+  path: '/tools',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PackagesRoute = PackagesRouteImport.update({
@@ -95,6 +101,7 @@ export interface FileRoutesByFullPath {
   '/coverage': typeof CoverageRoute
   '/desk': typeof DeskRoute
   '/directory': typeof DirectoryRoute
+  '/tools': typeof ToolsRoute
   '/packages': typeof PackagesRoute
   '/pulse': typeof PulseRoute
   '/request': typeof RequestRoute
@@ -110,6 +117,7 @@ export interface FileRoutesByTo {
   '/coverage': typeof CoverageRoute
   '/desk': typeof DeskRoute
   '/directory': typeof DirectoryRoute
+  '/tools': typeof ToolsRoute
   '/packages': typeof PackagesRoute
   '/pulse': typeof PulseRoute
   '/request': typeof RequestRoute
@@ -126,6 +134,7 @@ export interface FileRoutesById {
   '/coverage': typeof CoverageRoute
   '/desk': typeof DeskRoute
   '/directory': typeof DirectoryRoute
+  '/tools': typeof ToolsRoute
   '/packages': typeof PackagesRoute
   '/pulse': typeof PulseRoute
   '/request': typeof RequestRoute
@@ -143,6 +152,7 @@ export interface FileRouteTypes {
     | '/coverage'
     | '/desk'
     | '/directory'
+    | '/tools'
     | '/packages'
     | '/pulse'
     | '/request'
@@ -158,6 +168,7 @@ export interface FileRouteTypes {
     | '/coverage'
     | '/desk'
     | '/directory'
+    | '/tools'
     | '/packages'
     | '/pulse'
     | '/request'
@@ -173,6 +184,7 @@ export interface FileRouteTypes {
     | '/coverage'
     | '/desk'
     | '/directory'
+    | '/tools'
     | '/packages'
     | '/pulse'
     | '/request'
@@ -189,6 +201,7 @@ export interface RootRouteChildren {
   CoverageRoute: typeof CoverageRoute
   DeskRoute: typeof DeskRoute
   DirectoryRoute: typeof DirectoryRoute
+  ToolsRoute: typeof ToolsRoute
   PackagesRoute: typeof PackagesRoute
   PulseRoute: typeof PulseRoute
   RequestRoute: typeof RequestRoute
@@ -234,6 +247,13 @@ declare module '@tanstack/react-router' {
       path: '/directory'
       fullPath: '/directory'
       preLoaderRoute: typeof DirectoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools': {
+      id: '/tools'
+      path: '/tools'
+      fullPath: '/tools'
+      preLoaderRoute: typeof ToolsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/packages': {
@@ -301,6 +321,7 @@ const rootRouteChildren: RootRouteChildren = {
   CoverageRoute: CoverageRoute,
   DeskRoute: DeskRoute,
   DirectoryRoute: DirectoryRoute,
+  ToolsRoute: ToolsRoute,
   PackagesRoute: PackagesRoute,
   PulseRoute: PulseRoute,
   RequestRoute: RequestRoute,

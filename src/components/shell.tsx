@@ -11,6 +11,7 @@ const NAV = [
   { to: "/coverage", label: "پوشش" },
   { to: "/services", label: "خدمات" },
   { to: "/directory", label: "دایرکتوری" },
+  { to: "/tools", label: "ابزار پولی" },
   { to: "/pulse", label: "نبض سئو" },
   { to: "/analyze", label: "تحلیل" },
   { to: "/security", label: "امنیت" },

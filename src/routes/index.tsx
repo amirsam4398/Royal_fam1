@@ -31,6 +31,9 @@ function Home() {
             <Link to="/directory" className="inline-flex min-h-11 items-center rounded-full border border-line bg-card px-5 font-medium">
               دیدن صفحات محلی
             </Link>
+            <Link to="/tools" className="inline-flex min-h-11 items-center rounded-full border border-line bg-card px-5 font-medium">
+              ابزار پولی
+            </Link>
             <Link to="/desk" className="inline-flex min-h-11 items-center rounded-full border border-line bg-card px-5 font-medium">
               میز کار
             </Link>

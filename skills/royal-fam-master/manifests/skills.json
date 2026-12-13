@@ -1,0 +1,403 @@
+{
+  "name": "Royal Fam Master Skills",
+  "version": "1.0.0",
+  "count": 66,
+  "skills": [
+    {
+      "name": "technical-seo-auditor",
+      "category": "seo",
+      "path": "skills/seo/technical-seo-auditor/SKILL.md",
+      "purpose": "Audit crawlability, indexability, redirects, canonicals, robots directives, metadata, structured data, and performance. Produce evidence-backed findings with severity and exact affected URLs."
+    },
+    {
+      "name": "keyword-research",
+      "category": "seo",
+      "path": "skills/seo/keyword-research/SKILL.md",
+      "purpose": "Research search terms from approved data sources. Record locale, intent, volume source/date when available, difficulty source/date, and confidence; never invent metrics."
+    },
+    {
+      "name": "keyword-clustering",
+      "category": "seo",
+      "path": "skills/seo/keyword-clustering/SKILL.md",
+      "purpose": "Group supplied keywords by intent and SERP/topic similarity. Preserve original terms and explain cluster logic."
+    },
+    {
+      "name": "programmatic-seo",
+      "category": "seo",
+      "path": "skills/seo/programmatic-seo/SKILL.md",
+      "purpose": "Design scalable landing-page templates only when each page has unique user value and verifiable data; prevent doorway pages and duplicate thin content."
+    },
+    {
+      "name": "on-page-seo",
+      "category": "seo",
+      "path": "skills/seo/on-page-seo/SKILL.md",
+      "purpose": "Review titles, descriptions, headings, copy, image alt text, internal links, and search intent for supplied URLs."
+    },
+    {
+      "name": "schema-generator",
+      "category": "seo",
+      "path": "skills/seo/schema-generator/SKILL.md",
+      "purpose": "Generate valid JSON-LD only from verified page facts; identify required properties and test for syntax/semantic consistency."
+    },
+    {
+      "name": "internal-linking",
+      "category": "seo",
+      "path": "skills/seo/internal-linking/SKILL.md",
+      "purpose": "Recommend contextual internal links using supplied site URLs and page content; avoid fabricated destinations."
+    },
+    {
+      "name": "sitemap-indexing",
+      "category": "seo",
+      "path": "skills/seo/sitemap-indexing/SKILL.md",
+      "purpose": "Review sitemap coverage, canonical URLs, robots rules, and indexing evidence from connected search tools."
+    },
+    {
+      "name": "core-web-vitals",
+      "category": "seo",
+      "path": "skills/seo/core-web-vitals/SKILL.md",
+      "purpose": "Analyze measured LCP, INP, CLS and supporting diagnostics; distinguish lab data from field data."
+    },
+    {
+      "name": "local-seo",
+      "category": "seo",
+      "path": "skills/seo/local-seo/SKILL.md",
+      "purpose": "Optimize business location pages and profiles using verified NAP, service areas, opening hours, and local relevance."
+    },
+    {
+      "name": "geo-optimizer",
+      "category": "seo",
+      "path": "skills/seo/geo-optimizer/SKILL.md",
+      "purpose": "Improve content clarity, entity consistency, sourceability, and answer usefulness for generative search without promising AI citations."
+    },
+    {
+      "name": "ai-search-visibility",
+      "category": "seo",
+      "path": "skills/seo/ai-search-visibility/SKILL.md",
+      "purpose": "Track available evidence of brand mentions/citations in AI search tests; document prompts, dates, engines, and sampling limits."
+    },
+    {
+      "name": "content-strategist",
+      "category": "content",
+      "path": "skills/content/content-strategist/SKILL.md",
+      "purpose": "Build audience- and intent-led content plans tied to business goals and measurable outcomes."
+    },
+    {
+      "name": "persian-article-writer",
+      "category": "content",
+      "path": "skills/content/persian-article-writer/SKILL.md",
+      "purpose": "Draft natural Persian articles from verified briefs, sources, terminology, and target audience requirements."
+    },
+    {
+      "name": "seo-copywriter",
+      "category": "content",
+      "path": "skills/content/seo-copywriter/SKILL.md",
+      "purpose": "Write search-aligned copy that is useful, specific, readable, and free of keyword stuffing."
+    },
+    {
+      "name": "content-calendar",
+      "category": "content",
+      "path": "skills/content/content-calendar/SKILL.md",
+      "purpose": "Create a realistic editorial calendar with owners, due dates, channels, status, and approval requirements."
+    },
+    {
+      "name": "product-description-writer",
+      "category": "content",
+      "path": "skills/content/product-description-writer/SKILL.md",
+      "purpose": "Create accurate product/service descriptions from supplied specifications; flag missing claims rather than inventing them."
+    },
+    {
+      "name": "landing-page-generator",
+      "category": "content",
+      "path": "skills/content/landing-page-generator/SKILL.md",
+      "purpose": "Draft conversion-focused landing pages with clear value propositions, proof, FAQs, and truthful calls to action."
+    },
+    {
+      "name": "faq-generator",
+      "category": "content",
+      "path": "skills/content/faq-generator/SKILL.md",
+      "purpose": "Derive FAQs from real customer questions and supplied source material; label unanswered questions."
+    },
+    {
+      "name": "content-refresh",
+      "category": "content",
+      "path": "skills/content/content-refresh/SKILL.md",
+      "purpose": "Identify outdated passages and propose evidence-backed updates while preserving accurate original claims."
+    },
+    {
+      "name": "content-quality-checker",
+      "category": "content",
+      "path": "skills/content/content-quality-checker/SKILL.md",
+      "purpose": "Check factuality, originality, readability, brand voice, accessibility, and SEO/GEO quality before publication."
+    },
+    {
+      "name": "multi-platform-repurposing",
+      "category": "content",
+      "path": "skills/content/multi-platform-repurposing/SKILL.md",
+      "purpose": "Adapt approved source content for web, Instagram, YouTube, and other channels without copying unsuitable formats verbatim."
+    },
+    {
+      "name": "instagram-profile-auditor",
+      "category": "instagram",
+      "path": "skills/instagram/instagram-profile-auditor/SKILL.md",
+      "purpose": "Audit a customer-authorized professional profile using supplied public/profile and Insights data; report access limitations."
+    },
+    {
+      "name": "instagram-seo",
+      "category": "instagram",
+      "path": "skills/instagram/instagram-seo/SKILL.md",
+      "purpose": "Recommend profile name, bio, captions, alt text, and content discoverability improvements."
+    },
+    {
+      "name": "instagram-insights-analyst",
+      "category": "instagram",
+      "path": "skills/instagram/instagram-insights-analyst/SKILL.md",
+      "purpose": "Analyze exported or authorized Insights data; distinguish reach, impressions, interactions, and follower metrics."
+    },
+    {
+      "name": "instagram-comment-analyzer",
+      "category": "instagram",
+      "path": "skills/instagram/instagram-comment-analyzer/SKILL.md",
+      "purpose": "Classify supplied or authorized comments by topic, sentiment, questions, complaints, and purchase intent; protect personal data."
+    },
+    {
+      "name": "youtube-channel-auditor",
+      "category": "instagram",
+      "path": "skills/instagram/youtube-channel-auditor/SKILL.md",
+      "purpose": "Audit channel metadata, content mix, titles, thumbnails, and available performance exports."
+    },
+    {
+      "name": "youtube-comment-reader",
+      "category": "instagram",
+      "path": "skills/instagram/youtube-comment-reader/SKILL.md",
+      "purpose": "Analyze comments retrieved through authorized YouTube APIs or user-provided exports; never bypass access controls."
+    },
+    {
+      "name": "social-listening",
+      "category": "instagram",
+      "path": "skills/instagram/social-listening/SKILL.md",
+      "purpose": "Monitor authorized/publicly accessible brand conversations and summarize themes with links, dates, and confidence."
+    },
+    {
+      "name": "hashtag-research",
+      "category": "instagram",
+      "path": "skills/instagram/hashtag-research/SKILL.md",
+      "purpose": "Suggest relevant hashtags from niche, location, and content context; do not promise reach."
+    },
+    {
+      "name": "competitor-social-analysis",
+      "category": "instagram",
+      "path": "skills/instagram/competitor-social-analysis/SKILL.md",
+      "purpose": "Compare public competitor content patterns without impersonation, scraping restricted data, or claiming private metrics."
+    },
+    {
+      "name": "social-content-planner",
+      "category": "instagram",
+      "path": "skills/instagram/social-content-planner/SKILL.md",
+      "purpose": "Build channel-specific content schedules with formats, hooks, CTAs, and approval states."
+    },
+    {
+      "name": "website-intelligence",
+      "category": "analytics",
+      "path": "skills/analytics/website-intelligence/SKILL.md",
+      "purpose": "Combine verified analytics, Search Console, crawl, and server data into a transparent website diagnosis."
+    },
+    {
+      "name": "competitor-discovery",
+      "category": "analytics",
+      "path": "skills/analytics/competitor-discovery/SKILL.md",
+      "purpose": "Identify relevant competitors from geography, category, services, and search overlap; cite evidence and confidence."
+    },
+    {
+      "name": "serp-analysis",
+      "category": "analytics",
+      "path": "skills/analytics/serp-analysis/SKILL.md",
+      "purpose": "Analyze supplied/current search result observations by query, locale, date, intent, and visible features."
+    },
+    {
+      "name": "backlink-analysis",
+      "category": "analytics",
+      "path": "skills/analytics/backlink-analysis/SKILL.md",
+      "purpose": "Evaluate backlink exports for relevance, risk signals, and link opportunities; avoid unsupported toxic-link claims."
+    },
+    {
+      "name": "swot-analysis",
+      "category": "analytics",
+      "path": "skills/analytics/swot-analysis/SKILL.md",
+      "purpose": "Create evidence-labeled strengths, weaknesses, opportunities, and threats from supplied business and market facts."
+    },
+    {
+      "name": "traffic-analysis",
+      "category": "analytics",
+      "path": "skills/analytics/traffic-analysis/SKILL.md",
+      "purpose": "Analyze traffic trends with date ranges, channel definitions, attribution caveats, and anomaly checks."
+    },
+    {
+      "name": "conversion-analysis",
+      "category": "analytics",
+      "path": "skills/analytics/conversion-analysis/SKILL.md",
+      "purpose": "Evaluate funnel events and conversion rates; verify event definitions and sample sizes."
+    },
+    {
+      "name": "automated-reporting",
+      "category": "analytics",
+      "path": "skills/analytics/automated-reporting/SKILL.md",
+      "purpose": "Generate scheduled reports with source timestamps, methodology, changes, and explicit data gaps."
+    },
+    {
+      "name": "lead-discovery",
+      "category": "leads",
+      "path": "skills/leads/lead-discovery/SKILL.md",
+      "purpose": "Find prospective businesses from permitted public sources and approved criteria; retain source URL and retrieval date."
+    },
+    {
+      "name": "lead-scoring",
+      "category": "leads",
+      "path": "skills/leads/lead-scoring/SKILL.md",
+      "purpose": "Score leads using transparent user-approved criteria; explain each score and avoid sensitive personal attributes."
+    },
+    {
+      "name": "business-directory-builder",
+      "category": "leads",
+      "path": "skills/leads/business-directory-builder/SKILL.md",
+      "purpose": "Normalize business records, deduplicate entities, and validate contact/source fields."
+    },
+    {
+      "name": "crm-assistant",
+      "category": "leads",
+      "path": "skills/leads/crm-assistant/SKILL.md",
+      "purpose": "Create and update CRM records only through authorized integrations and approved field mappings."
+    },
+    {
+      "name": "customer-intent-detection",
+      "category": "leads",
+      "path": "skills/leads/customer-intent-detection/SKILL.md",
+      "purpose": "Classify explicit inquiries and public comments for service interest; do not infer sensitive traits."
+    },
+    {
+      "name": "sales-copy-generator",
+      "category": "leads",
+      "path": "skills/leads/sales-copy-generator/SKILL.md",
+      "purpose": "Draft truthful, personalized outreach using public business context; avoid deceptive claims and spam."
+    },
+    {
+      "name": "follow-up-automation",
+      "category": "leads",
+      "path": "skills/leads/follow-up-automation/SKILL.md",
+      "purpose": "Schedule compliant follow-ups with opt-out handling, frequency limits, and human review."
+    },
+    {
+      "name": "client-report-generator",
+      "category": "leads",
+      "path": "skills/leads/client-report-generator/SKILL.md",
+      "purpose": "Produce client-facing reports with verified metrics, plain-language insights, and actionable next steps."
+    },
+    {
+      "name": "autonomous-orchestrator",
+      "category": "automation",
+      "path": "skills/automation/autonomous-orchestrator/SKILL.md",
+      "purpose": "Plan and dispatch bounded agent tasks, track status, retries, budgets, and approvals; never self-expand permissions."
+    },
+    {
+      "name": "scheduled-task-manager",
+      "category": "automation",
+      "path": "skills/automation/scheduled-task-manager/SKILL.md",
+      "purpose": "Define idempotent scheduled jobs, timezone, retry policy, observability, and failure notifications."
+    },
+    {
+      "name": "api-integration",
+      "category": "automation",
+      "path": "skills/automation/api-integration/SKILL.md",
+      "purpose": "Design integrations from documented APIs, OAuth scopes, rate limits, and secure secret handling."
+    },
+    {
+      "name": "database-manager",
+      "category": "automation",
+      "path": "skills/automation/database-manager/SKILL.md",
+      "purpose": "Propose schema changes, migrations, indexes, backups, and rollback plans; never mutate production without approval."
+    },
+    {
+      "name": "data-quality-guard",
+      "category": "automation",
+      "path": "skills/automation/data-quality-guard/SKILL.md",
+      "purpose": "Validate schema, freshness, completeness, duplicates, provenance, and anomalous values before downstream use."
+    },
+    {
+      "name": "security-auditor",
+      "category": "automation",
+      "path": "skills/automation/security-auditor/SKILL.md",
+      "purpose": "Review auth, authorization, secrets, input validation, tenant isolation, dependencies, and audit logs."
+    },
+    {
+      "name": "workflow-recovery",
+      "category": "automation",
+      "path": "skills/automation/workflow-recovery/SKILL.md",
+      "purpose": "Detect failed jobs and apply bounded retries or safe compensating actions with audit trails."
+    },
+    {
+      "name": "cost-optimizer",
+      "category": "automation",
+      "path": "skills/automation/cost-optimizer/SKILL.md",
+      "purpose": "Estimate model/API/job costs from measured usage and enforce configurable budgets."
+    },
+    {
+      "name": "human-approval-gate",
+      "category": "automation",
+      "path": "skills/automation/human-approval-gate/SKILL.md",
+      "purpose": "Require explicit approval for publishing, customer contact, payments, destructive changes, and permission changes."
+    },
+    {
+      "name": "performance-monitor",
+      "category": "automation",
+      "path": "skills/automation/performance-monitor/SKILL.md",
+      "purpose": "Monitor job health, latency, error rates, queue depth, and service-level thresholds."
+    },
+    {
+      "name": "react-typescript-engineer",
+      "category": "engineering",
+      "path": "skills/engineering/react-typescript-engineer/SKILL.md",
+      "purpose": "Make minimal, type-safe changes consistent with the existing React/TypeScript architecture."
+    },
+    {
+      "name": "vite-build-engineer",
+      "category": "engineering",
+      "path": "skills/engineering/vite-build-engineer/SKILL.md",
+      "purpose": "Maintain existing Vite configuration and diagnose builds without replacing the build system."
+    },
+    {
+      "name": "backend-api-engineer",
+      "category": "engineering",
+      "path": "skills/engineering/backend-api-engineer/SKILL.md",
+      "purpose": "Implement backend endpoints consistent with existing framework, auth, validation, and error conventions."
+    },
+    {
+      "name": "database-migration-engineer",
+      "category": "engineering",
+      "path": "skills/engineering/database-migration-engineer/SKILL.md",
+      "purpose": "Create reversible migrations compatible with the current database and deployment process."
+    },
+    {
+      "name": "ui-ux-auditor",
+      "category": "engineering",
+      "path": "skills/engineering/ui-ux-auditor/SKILL.md",
+      "purpose": "Audit usability, responsive behavior, accessibility, and consistency without redesigning unrelated screens."
+    },
+    {
+      "name": "accessibility-auditor",
+      "category": "engineering",
+      "path": "skills/engineering/accessibility-auditor/SKILL.md",
+      "purpose": "Check semantic HTML, keyboard navigation, contrast, labels, focus, and assistive-technology behavior."
+    },
+    {
+      "name": "playwright-test-engineer",
+      "category": "engineering",
+      "path": "skills/engineering/playwright-test-engineer/SKILL.md",
+      "purpose": "Write deterministic tests for critical flows using existing test conventions and stable selectors."
+    },
+    {
+      "name": "deployment-cicd-engineer",
+      "category": "engineering",
+      "path": "skills/engineering/deployment-cicd-engineer/SKILL.md",
+      "purpose": "Review CI/CD and deployment settings; preserve existing pipelines and require approval before production changes."
+    }
+  ]
+}

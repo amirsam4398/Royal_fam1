@@ -4,6 +4,8 @@ import { landingCount } from "@/data/catalog";
 import { PageIntro, Shell } from "@/components/shell";
 import { usePulse } from "@/lib/pulse";
 import { bankParts, categorizedWave, faNum, faRaw, scopeForPath } from "@/lib/seo";
+import { kilometerRings } from "@/lib/directory-style";
+import { districtCenter } from "@/data/district-geo";
 
 export const Route = createFileRoute("/pulse")({ component: PulsePage });
 
@@ -17,6 +19,8 @@ function PulsePage() {
   const board = categorizedWave(scope.place, slot);
   const phrases = board.flatMap((group) => group.lines.map((line) => line.phrase));
   const parts = bankParts();
+  const kilometers = kilometerRings(scope.service.name, scope.place.name);
+  const center = districtCenter(scope.place.slug);
 
   return (
     <Shell>
@@ -30,6 +34,15 @@ function PulsePage() {
           <p className="text-sm text-muted">مانده تا موج بعد</p>
           <p className="mt-2 text-5xl font-bold text-wine">{ready ? faNum(left) : "—"}</p>
           <p className="mt-2 text-sm text-muted">شمارهٔ موج: {ready ? faNum(slot) : "در حال هم‌گام شدن"}</p>
+          <h2 className="mt-6 text-lg font-semibold">جئوی خود سایت در {scope.place.name}</h2>
+          {center ? (
+            <p className="mt-2 text-sm">
+              مرکز اداری: <bdi dir="ltr" className="font-mono">{center.lat}, {center.lon}</bdi>
+              <span className="mt-1 block text-muted">همین نقطه در متای geo.position و ICBM صفحهٔ سالن آن منطقه می‌رود. دفتر رویال‌فام و پین سالن نیست.</span>
+            </p>
+          ) : (
+            <p className="mt-2 text-sm text-muted">برای این نقطه مختصات مرکز اداری ثبت نشده تا عدد ساختگی نگذاریم. منطقهٔ تهران در متای geo.region برابر IR-23 است.</p>
+          )}
           <h2 className="mt-6 text-lg font-semibold">دسته‌های این موج در {scope.place.name}</h2>
           <div className="mt-3 grid gap-3">
             {board.map((group) => (
@@ -75,6 +88,22 @@ function PulsePage() {
             <p className="mt-3 text-sm text-muted">
               این عدد حجم صفحه نیست. هر صفحه فقط خوشهٔ خودش را نشان می‌دهد تا به اسپم تبدیل نشود.
             </p>
+          </section>
+          <section className="rounded-2xl border border-line bg-card p-5">
+            <h2 className="font-semibold">میز اینستاگرام، ۱ تا ۵۰ کیلومتر</h2>
+            <p className="mt-2 text-sm text-muted">
+              برای {scope.service.name} در {scope.place.name}. این شعاع عبارت سایت و کپشن پیج است، نه فاصلهٔ اندازه‌گیری‌شده روی نقشه.
+            </p>
+            <ul className="mt-3 grid gap-3">
+              {kilometers.map((band) => (
+                <li key={band.km} className="text-sm">
+                  <p className="font-semibold">تا {band.label} کیلومتر</p>
+                  <p>سایت: {band.site}</p>
+                  <p>پیج: {band.instagram}</p>
+                  <p className="text-muted">{band.tags.join(" ")}</p>
+                </li>
+              ))}
+            </ul>
           </section>
           <section className="rounded-2xl border border-line bg-card p-5">
             <h2 className="font-semibold">دفتر موج‌ها</h2>

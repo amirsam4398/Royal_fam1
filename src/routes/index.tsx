@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { landingCount, placesOf, servicesOf, tierLabel } from "@/data/catalog";
+import { salonsIn, TEHRAN_DISTRICTS } from "@/data/salon-ads";
 import { Shell } from "@/components/shell";
 import { bankSize, faNum } from "@/lib/seo";
 
@@ -15,6 +16,49 @@ function Home() {
 
   return (
     <Shell>
+      <section className="border-b border-line bg-card">
+        <div className="mx-auto max-w-6xl px-4 py-4">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="text-sm font-semibold">آگهی واقعی سالن در ۲۲ منطقه</h2>
+            <Link to="/salons" className="text-sm font-medium text-wine">
+              فهرست کامل
+            </Link>
+          </div>
+          <ul className="mt-3 flex gap-3 overflow-x-auto pb-2">
+            {TEHRAN_DISTRICTS.map((district) => {
+              const ads = salonsIn(district);
+              const ad = ads[0];
+              return (
+                <li key={district} className="w-72 shrink-0">
+                  {ad ? (
+                    <Link
+                      to="/salons/$slug"
+                      params={{ slug: ad.slug }}
+                      className="block h-full rounded-2xl border border-line bg-paper p-4"
+                    >
+                      <p className="text-xs font-semibold text-wine">
+                        منطقه {faNum(district)} · {faNum(ads.length)} سالن تأییدشده
+                      </p>
+                      <p className="mt-2 text-lg font-bold">{ad.name}</p>
+                      <p className="mt-1 text-sm">{ad.neighborhood}</p>
+                      <p className="mt-1 text-sm text-muted">{ad.address}</p>
+                      <p className="mt-2 text-sm">
+                        <bdi dir="ltr">{ad.phone}</bdi>
+                        {ad.handle ? <span className="ms-2 text-wine">@{ad.handle}</span> : null}
+                      </p>
+                    </Link>
+                  ) : (
+                    <div className="h-full rounded-2xl border border-dashed border-line p-4">
+                      <p className="text-xs font-semibold text-muted">منطقه {faNum(district)}</p>
+                      <p className="mt-2 text-sm text-muted">آگهی با تلفن عمومی هنوز تأیید نشده. بنر ساختگی نمی‌گذاریم.</p>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
       <section className="mx-auto grid max-w-6xl gap-10 px-4 py-12 lg:grid-cols-12 lg:py-16">
         <div className="lg:col-span-7">
           <p className="text-sm font-semibold text-wine">تهران، شهرستان‌ها، ۳۱ استان</p>
@@ -22,7 +66,7 @@ function Home() {
             مشتری را به سالن برسانید، نه فقط بازدیدکننده.
           </h1>
           <p className="mt-4 max-w-xl text-lg text-muted">
-            رویال فام برای هر منطقه و هر خدمت یک صفحهٔ ثابت می‌سازد. اولویت با سالن زیبایی است، بعد کلینیک، بعد بقیهٔ خدماتی که مردم محلی می‌گردند.
+            رویال فام صفحهٔ محلی و آگهی سالن با تلفن واقعی می‌سازد. صد هزار واژه، ترکیب خدمت و مکان است نه رتبهٔ گوگل. این سایت الان در سه سایت برتر ایران نیست و خودش مشتری نمی‌فرستد.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link to="/request" className="inline-flex min-h-11 items-center rounded-full bg-wine px-5 font-medium text-paper">
@@ -30,6 +74,15 @@ function Home() {
             </Link>
             <Link to="/directory" className="inline-flex min-h-11 items-center rounded-full border border-line bg-card px-5 font-medium">
               دیدن صفحات محلی
+            </Link>
+            <Link to="/salons" className="inline-flex min-h-11 items-center rounded-full border border-line bg-card px-5 font-medium">
+              آگهی سالن
+            </Link>
+            <Link to="/jobs" className="inline-flex min-h-11 items-center rounded-full border border-line bg-card px-5 font-medium">
+              استخدام
+            </Link>
+            <Link to="/skills" className="inline-flex min-h-11 items-center rounded-full border border-line bg-card px-5 font-medium">
+              ۶۶ مهارت
             </Link>
             <Link to="/tools" className="inline-flex min-h-11 items-center rounded-full border border-line bg-card px-5 font-medium">
               ابزار پولی

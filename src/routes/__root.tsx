@@ -12,6 +12,8 @@ export const Route = createRootRoute({
       { name: "description", content: "رویال فام شبکهٔ تبلیغات محلی برای سالن و کلینیک زیبایی، سپس بقیهٔ خدمات، در ۲۲ منطقهٔ تهران، شهرستان‌های استان، ۳۱ استان و پنج شهر کانونی." },
       { name: "theme-color", content: "#8C2F40" },
       { name: "robots", content: "index,follow" },
+      { name: "geo.region", content: "IR-23" },
+      { name: "geo.placename", content: "تهران" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },

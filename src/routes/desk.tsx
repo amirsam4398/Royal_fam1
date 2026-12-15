@@ -1,13 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { packages, places, services } from "@/data/catalog";
+import { salonAds } from "@/data/salon-ads";
 import { PageIntro, Shell } from "@/components/shell";
 import { readLeads, setLeadStatus, type Lead, type LeadStatus } from "@/lib/leads";
 import { baleLink, PAY, paymentText, readOwnerLine, saveOwnerLine, waLink } from "@/lib/pay";
 import { faRaw } from "@/lib/seo";
 import { studioPack } from "@/lib/studio";
+import { instagramSalesPlan } from "@/lib/instagram-sales";
 
-type DeskTab = "crm" | "pay" | "studio";
+type DeskTab = "crm" | "pay" | "studio" | "agent";
 
 const STATUSES: { id: LeadStatus; label: string }[] = [
   { id: "new", label: "جدید" },
@@ -19,7 +21,7 @@ const STATUSES: { id: LeadStatus; label: string }[] = [
 export const Route = createFileRoute("/desk")({
   validateSearch: (search: Record<string, unknown>): { tab?: DeskTab } => {
     const result: { tab?: DeskTab } = {};
-    if (search.tab === "pay" || search.tab === "studio" || search.tab === "crm") {
+    if (search.tab === "pay" || search.tab === "studio" || search.tab === "crm" || search.tab === "agent") {
       result.tab = search.tab;
     }
     return result;
@@ -50,7 +52,7 @@ function DeskPage() {
       />
       <div className="mx-auto grid max-w-6xl gap-6 px-4 pb-14">
         <p className="rounded-2xl border border-line bg-card px-4 py-3 text-sm">
-          کارت‌به‌کارت {PAY.cardGrouped} به‌نام {PAY.holder}
+          کارت‌به‌کارت <bdi dir="ltr" lang="en" className="inline-block font-mono">{"\u2066"}{PAY.cardGrouped}{"\u2069"}</bdi> به‌نام {PAY.holder}
         </p>
         <div className="flex flex-wrap gap-2">
           {(
@@ -58,6 +60,7 @@ function DeskPage() {
               ["crm", "سی‌آرام"],
               ["pay", "کارت‌به‌کارت"],
               ["studio", "سئو و اینستاگرام"],
+              ["agent", "عامل اینستاگرام"],
             ] as const
           ).map(([id, label]) => (
             <button
@@ -77,6 +80,7 @@ function DeskPage() {
         {tab === "crm" ? <CrmPane /> : null}
         {tab === "pay" ? <PayPane /> : null}
         {tab === "studio" ? <StudioPane /> : null}
+        {tab === "agent" ? <AgentPane /> : null}
       </div>
     </Shell>
   );
@@ -198,7 +202,11 @@ function PayPane() {
     <section className="grid gap-4 lg:grid-cols-2">
       <div className="rounded-2xl border border-wine bg-wine p-6 text-paper">
         <p className="text-sm">کارت‌به‌کارت</p>
-        <p className="mt-3 text-2xl font-bold tracking-wide">{PAY.cardGrouped}</p>
+        <p dir="ltr" lang="en" className="mt-3 text-left font-mono text-2xl font-bold tracking-wide">
+          {"\u2066"}
+          {PAY.cardGrouped}
+          {"\u2069"}
+        </p>
         <p className="mt-2">به‌نام {PAY.holder}</p>
         <p className="mt-4 text-sm text-paper/80">{PAY.brand}</p>
         <p className="text-sm text-paper/80">{PAY.claim}</p>
@@ -348,6 +356,92 @@ function StudioPane() {
             ))}
           </ul>
         </article>
+      </div>
+    </section>
+  );
+}
+
+function AgentPane() {
+  const betisa = salonAds[0];
+  const [name, setName] = useState(betisa?.name ?? "");
+  const [place, setPlace] = useState(betisa?.area ?? "");
+  const [service, setService] = useState(betisa?.service ?? "");
+  const [handle, setHandle] = useState(betisa?.handle ?? "");
+  const [offer, setOffer] = useState("");
+  const plan = instagramSalesPlan({ name, place, service, handle, offer });
+  const block = plan.ready
+    ? [
+        plan.bio,
+        ...plan.replies.map((item) => `${item.title}\n${item.text}`),
+        ...plan.posts.map((item) => `${item.title}\n${item.caption}`),
+        ...plan.marketing,
+      ].join("\n\n")
+    : "";
+
+  return (
+    <section className="grid gap-4">
+      <p className="rounded-2xl border border-line bg-card px-4 py-3 text-sm text-muted">
+        عامل فروش و محتوای پیج. متن را از نام، محله، خدمت و پیشنهادی که خود مشتری می‌نویسد می‌سازد. پیج را از اینستاگرام نمی‌خواند، پست نمی‌فرستد و عدد دنبال‌کننده نمی‌سازد.
+      </p>
+      <div className="grid gap-4 lg:grid-cols-2">
+        <form className="grid gap-3" onSubmit={(event) => event.preventDefault()}>
+          <label className="grid gap-1 text-sm">
+            نام کسب‌وکار
+            <input className="min-h-11 rounded-xl border border-line bg-card px-3" value={name} onChange={(event) => setName(event.target.value)} />
+          </label>
+          <label className="grid gap-1 text-sm">
+            محله یا شهر
+            <input className="min-h-11 rounded-xl border border-line bg-card px-3" value={place} onChange={(event) => setPlace(event.target.value)} />
+          </label>
+          <label className="grid gap-1 text-sm">
+            خدمت
+            <input className="min-h-11 rounded-xl border border-line bg-card px-3" value={service} onChange={(event) => setService(event.target.value)} />
+          </label>
+          <label className="grid gap-1 text-sm">
+            آیدی اینستاگرام
+            <input className="min-h-11 rounded-xl border border-line bg-card px-3" value={handle} onChange={(event) => setHandle(event.target.value)} placeholder="بدون @" />
+          </label>
+          <label className="grid gap-1 text-sm">
+            پیشنهاد این هفته، اگر دارید
+            <input className="min-h-11 rounded-xl border border-line bg-card px-3" value={offer} onChange={(event) => setOffer(event.target.value)} placeholder="مثلاً نوبت رنگ پنجشنبه" />
+          </label>
+          {plan.ready ? <CopyButton text={block} /> : <p className="text-sm text-muted">اول {plan.missing.join("، ")} را بنویسید.</p>}
+        </form>
+        {plan.ready ? (
+          <div className="grid gap-3 text-sm">
+            <article className="rounded-2xl border border-line bg-card p-4">
+              <h2 className="font-semibold">فروش، جواب دایرکت</h2>
+              <ul className="mt-2 grid gap-3">
+                {plan.replies.map((item) => (
+                  <li key={item.title}>
+                    <p className="font-medium">{item.title}</p>
+                    <p className="mt-1 whitespace-pre-wrap text-muted">{item.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </article>
+            <article className="rounded-2xl border border-line bg-card p-4">
+              <h2 className="font-semibold">بازاریابی پیج</h2>
+              <ul className="mt-2 grid gap-2">
+                {plan.marketing.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </article>
+            <article className="rounded-2xl border border-line bg-card p-4">
+              <h2 className="font-semibold">تولید محتوا</h2>
+              <ul className="mt-2 grid gap-3">
+                {plan.posts.map((item) => (
+                  <li key={item.title}>
+                    <p className="font-medium">{item.title}</p>
+                    <pre className="mt-1 whitespace-pre-wrap text-muted">{item.caption}</pre>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-muted">{plan.tags.join(" ")}</p>
+            </article>
+          </div>
+        ) : null}
       </div>
     </section>
   );

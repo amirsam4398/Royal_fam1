@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { kindLabel, places, services, tierLabel, type PlaceKind } from "@/data/catalog";
+import { salonAds, salonsIn } from "@/data/salon-ads";
 import { PageIntro, Shell } from "@/components/shell";
+import { faRaw } from "@/lib/seo";
 
 export const Route = createFileRoute("/directory")({ component: DirectoryPage });
 
@@ -36,13 +38,23 @@ function DirectoryPage() {
   const locationChoices = query.trim() && placeOptions.length > 0 ? placeOptions : places;
   const place = locationChoices.find((item) => item.slug === placeSlug) ?? locationChoices[0];
   const nothing = query.trim().length > 0 && placeOptions.length === 0 && serviceHits.length === 0;
+  const q = query.trim();
+  const districtNo = Number(place?.slug.match(/^d(\d+)$/)?.[1] ?? 0);
+  const salonHits = useMemo(() => {
+    if (!q) return districtNo ? salonsIn(districtNo) : [];
+    const folded = faRaw(q);
+    return salonAds.filter((ad) => {
+      const bag = [ad.name, ad.neighborhood, ad.address, ad.area, ad.handle, ad.phone, ad.service, String(ad.district)].join(" ");
+      return bag.includes(q) || bag.includes(folded);
+    });
+  }, [q, districtNo]);
 
   return (
     <Shell>
       <PageIntro
         kicker="دایرکتوری"
-        title="منطقه را بردارید، خدمت را باز کنید"
-        text="هزاران ترکیب اینجاست، ولی همه با هم روی صفحه ریخته نمی‌شوند. یک نقطه را انتخاب کنید تا ویترین همان‌جا بیاید."
+        title="جستجو مثل آگهی: نام سالن، محله، تلفن"
+        text="اگر نام، محله یا تلفن سالن را بزنید، مشخصات همان آگهی می‌آید. صفحهٔ خدمت جداست و صاحب کسب‌وکار را جایگزین نمی‌کند."
       />
       <div className="mx-auto grid max-w-6xl gap-6 px-4 pb-14 lg:grid-cols-12">
         <div className="grid gap-4 lg:col-span-4">
@@ -106,6 +118,35 @@ function DirectoryPage() {
             <p className="text-muted">با این عبارت نه منطقه‌ای ماند و نه خدمتی. کلمه را کوتاه‌تر کنید.</p>
           ) : place ? (
             <>
+              {salonHits.length > 0 ? (
+                <ul className="mb-6 grid gap-3">
+                  {salonHits.map((ad) => (
+                    <li key={ad.slug}>
+                      <article className="rounded-2xl border border-line bg-card p-4">
+                        <p className="text-xs font-semibold text-wine">
+                          {ad.area} · {ad.neighborhood}
+                        </p>
+                        <h3 className="mt-1 text-xl font-bold">{ad.name}</h3>
+                        <p className="mt-2 text-sm">{ad.address}</p>
+                        <p className="mt-2 text-sm">
+                          تلفن <a className="font-medium text-wine" href={`tel:${ad.phone}`}><bdi dir="ltr">{ad.phone}</bdi></a>
+                          {ad.handle ? (
+                            <>
+                              {" "}
+                              · <a className="text-wine" href={`https://instagram.com/${ad.handle}`}>@{ad.handle}</a>
+                            </>
+                          ) : null}
+                        </p>
+                        <Link to="/salons/$slug" params={{ slug: ad.slug }} className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-wine">
+                          آگهی همین سالن
+                        </Link>
+                      </article>
+                    </li>
+                  ))}
+                </ul>
+              ) : q ? (
+                <p className="mb-4 text-sm text-muted">با این جستجو سالنی با تلفن عمومی پیدا نشد.</p>
+              ) : null}
               <h2 className="text-2xl font-bold">{place.name}</h2>
               <p className="mt-1 text-sm text-muted">{place.areas.join("، ")}</p>
               <ul className="mt-4 grid gap-3 sm:grid-cols-2">

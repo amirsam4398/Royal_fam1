@@ -29,7 +29,7 @@ export function paymentText(input: { name: string; subject: string; amount: stri
     `بابت: ${input.subject}`,
     input.amount ? `مبلغ: ${input.amount}` : "",
     `به‌نام: ${PAY.holder}`,
-    `شماره کارت: ${PAY.cardGrouped}`,
+    `شماره کارت: \u2066${PAY.cardGrouped}\u2069`,
     "بعد از واریز، تصویر رسید را در همین گفتگو بفرستید.",
   ]
     .filter(Boolean)

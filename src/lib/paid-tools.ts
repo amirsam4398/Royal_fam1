@@ -40,19 +40,19 @@ export function contentPack(shop: Shop, days: number) {
       title: "قیمت",
       text: shop.offer.trim()
         ? `برای ${shop.service}، پیشنهاد فعلی: ${shop.offer.trim()}. نوبت با ${shop.phone.trim() || "شماره سالن"} هماهنگ می‌شود.`
-        : `قیمت ( {shop.service} را در فرم بنویسید تا داخل جواب دایرکت بیاید.`,
+        : `قیمت ${shop.service} را در فرم بنویسید تا داخل جواب دایرکت بیاید.`,
     },
     {
       title: "نوبت",
-      text: ` ){shop.name} در ${shop.place} برای ${shop.service} نوبت می‌دهد. نام و ساعت را بفرستید.`,
+      text: `${shop.name} در ${shop.place} برای ${shop.service} نوبت می‌دهد. نام و ساعت را بفرستید.`,
     },
     {
       title: "مسیر",
       text: `آدرس را خود سالن باید دقیق بگوید. در این متن فقط محله آمده: ${shop.place}.`,
     },
   ];
-  const story = `سلام، ${shop.name} هستم. ${shop.service} در ${shop.place}. ( {shop.offer.trim() || "پیشنهاد را در فرم بنویسید."} برای نوبت دایرکت بدهید.`;
-  const mapPost = [` ){shop.service} در ( {shop.place}`, shop.name, shop.phone.trim()].filter(Boolean).join(" — ");
-  const followup = ` ){shop.name}: اگر از ( {shop.service} راضی بودید، یک عکس از کار بفرستید. اگر نکته‌ای بود همین‌جا بنویسید.`;
+  const story = `سلام، ${shop.name} هستم. ${shop.service} در ${shop.place}. ${shop.offer.trim() || "پیشنهاد را در فرم بنویسید."} برای نوبت دایرکت بدهید.`;
+  const mapPost = [`${shop.service} در ${shop.place}`, shop.name, shop.phone.trim()].filter(Boolean).join(" — ");
+  const followup = `${shop.name}: اگر از ${shop.service} راضی بودید، یک عکس از کار بفرستید. اگر نکته‌ای بود همین‌جا بنویسید.`;
   return { posts, replies, story, mapPost, followup };
 }

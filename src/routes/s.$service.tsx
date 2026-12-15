@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { getService, kindLabel, placesOf, tierLabel, type PlaceKind } from "@/data/catalog";
 import { Shell } from "@/components/shell";
+import { ReputationPanel } from "@/components/reputation-panel";
 
 export const Route = createFileRoute("/s/$service")({
   loader: ({ params }) => {
@@ -32,6 +33,9 @@ function ServicePage() {
         <p className="text-sm font-semibold text-wine">{tierLabel[service.tier]}</p>
         <h1 className="mt-2 text-3xl font-bold sm:text-4xl">{service.name}</h1>
         <p className="mt-3 max-w-2xl text-muted">{service.line}</p>
+        {service.tier === 1 || service.tier === 2 ? (
+          <ReputationPanel target={`service:${service.slug}`} title={`نمونه کار و نظر برای ${service.name} در کل شهرها.`} />
+        ) : null}
         <Link
           to="/request"
           search={{ service: service.slug, role: "business" }}

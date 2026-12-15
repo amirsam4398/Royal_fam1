@@ -10,17 +10,25 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AgentRouteImport } from './routes/agent'
 import { Route as AnalyzeRouteImport } from './routes/analyze'
+import { Route as ClinicsRouteImport } from './routes/clinics'
 import { Route as CoverageRouteImport } from './routes/coverage'
 import { Route as DeskRouteImport } from './routes/desk'
 import { Route as DirectoryRouteImport } from './routes/directory'
-import { Route as ToolsRouteImport } from './routes/tools'
+import { Route as JobsRouteImport } from './routes/jobs'
+import { Route as OfferRouteImport } from './routes/offer'
 import { Route as PackagesRouteImport } from './routes/packages'
 import { Route as PulseRouteImport } from './routes/pulse'
 import { Route as RequestRouteImport } from './routes/request'
+import { Route as SalonsRouteImport } from './routes/salons'
 import { Route as SecurityRouteImport } from './routes/security'
+import { Route as SeoEngineRouteImport } from './routes/seo-engine'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as SkillsRouteImport } from './routes/skills'
+import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as SServiceRouteImport } from './routes/s.$service'
+import { Route as SalonsSlugRouteImport } from './routes/salons/$slug'
 import { Route as PPlaceIndexRouteImport } from './routes/p/$place/index'
 import { Route as PPlaceServiceRouteImport } from './routes/p/$place/$service'
 
@@ -29,9 +37,19 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AgentRoute = AgentRouteImport.update({
+  id: '/agent',
+  path: '/agent',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AnalyzeRoute = AnalyzeRouteImport.update({
   id: '/analyze',
   path: '/analyze',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClinicsRoute = ClinicsRouteImport.update({
+  id: '/clinics',
+  path: '/clinics',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CoverageRoute = CoverageRouteImport.update({
@@ -49,9 +67,14 @@ const DirectoryRoute = DirectoryRouteImport.update({
   path: '/directory',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ToolsRoute = ToolsRouteImport.update({
-  id: '/tools',
-  path: '/tools',
+const JobsRoute = JobsRouteImport.update({
+  id: '/jobs',
+  path: '/jobs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfferRoute = OfferRouteImport.update({
+  id: '/offer',
+  path: '/offer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PackagesRoute = PackagesRouteImport.update({
@@ -69,9 +92,19 @@ const RequestRoute = RequestRouteImport.update({
   path: '/request',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SalonsRoute = SalonsRouteImport.update({
+  id: '/salons',
+  path: '/salons',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SecurityRoute = SecurityRouteImport.update({
   id: '/security',
   path: '/security',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeoEngineRoute = SeoEngineRouteImport.update({
+  id: '/seo-engine',
+  path: '/seo-engine',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesRoute = ServicesRouteImport.update({
@@ -79,10 +112,25 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SkillsRoute = SkillsRouteImport.update({
+  id: '/skills',
+  path: '/skills',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsRoute = ToolsRouteImport.update({
+  id: '/tools',
+  path: '/tools',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SServiceRoute = SServiceRouteImport.update({
   id: '/s/$service',
   path: '/s/$service',
   getParentRoute: () => rootRouteImport,
+} as any)
+const SalonsSlugRoute = SalonsSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => SalonsRoute,
 } as any)
 const PPlaceIndexRoute = PPlaceIndexRouteImport.update({
   id: '/p/$place/',
@@ -97,50 +145,74 @@ const PPlaceServiceRoute = PPlaceServiceRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/agent': typeof AgentRoute
   '/analyze': typeof AnalyzeRoute
+  '/clinics': typeof ClinicsRoute
   '/coverage': typeof CoverageRoute
   '/desk': typeof DeskRoute
   '/directory': typeof DirectoryRoute
-  '/tools': typeof ToolsRoute
+  '/jobs': typeof JobsRoute
+  '/offer': typeof OfferRoute
   '/packages': typeof PackagesRoute
   '/pulse': typeof PulseRoute
   '/request': typeof RequestRoute
+  '/salons': typeof SalonsRouteWithChildren
   '/security': typeof SecurityRoute
+  '/seo-engine': typeof SeoEngineRoute
   '/services': typeof ServicesRoute
+  '/skills': typeof SkillsRoute
+  '/tools': typeof ToolsRoute
   '/s/$service': typeof SServiceRoute
+  '/salons/$slug': typeof SalonsSlugRoute
   '/p/$place/$service': typeof PPlaceServiceRoute
   '/p/$place/': typeof PPlaceIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/agent': typeof AgentRoute
   '/analyze': typeof AnalyzeRoute
+  '/clinics': typeof ClinicsRoute
   '/coverage': typeof CoverageRoute
   '/desk': typeof DeskRoute
   '/directory': typeof DirectoryRoute
-  '/tools': typeof ToolsRoute
+  '/jobs': typeof JobsRoute
+  '/offer': typeof OfferRoute
   '/packages': typeof PackagesRoute
   '/pulse': typeof PulseRoute
   '/request': typeof RequestRoute
+  '/salons': typeof SalonsRouteWithChildren
   '/security': typeof SecurityRoute
+  '/seo-engine': typeof SeoEngineRoute
   '/services': typeof ServicesRoute
+  '/skills': typeof SkillsRoute
+  '/tools': typeof ToolsRoute
   '/s/$service': typeof SServiceRoute
+  '/salons/$slug': typeof SalonsSlugRoute
   '/p/$place/$service': typeof PPlaceServiceRoute
   '/p/$place': typeof PPlaceIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/agent': typeof AgentRoute
   '/analyze': typeof AnalyzeRoute
+  '/clinics': typeof ClinicsRoute
   '/coverage': typeof CoverageRoute
   '/desk': typeof DeskRoute
   '/directory': typeof DirectoryRoute
-  '/tools': typeof ToolsRoute
+  '/jobs': typeof JobsRoute
+  '/offer': typeof OfferRoute
   '/packages': typeof PackagesRoute
   '/pulse': typeof PulseRoute
   '/request': typeof RequestRoute
+  '/salons': typeof SalonsRouteWithChildren
   '/security': typeof SecurityRoute
+  '/seo-engine': typeof SeoEngineRoute
   '/services': typeof ServicesRoute
+  '/skills': typeof SkillsRoute
+  '/tools': typeof ToolsRoute
   '/s/$service': typeof SServiceRoute
+  '/salons/$slug': typeof SalonsSlugRoute
   '/p/$place/$service': typeof PPlaceServiceRoute
   '/p/$place/': typeof PPlaceIndexRoute
 }
@@ -148,65 +220,96 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/agent'
     | '/analyze'
+    | '/clinics'
     | '/coverage'
     | '/desk'
     | '/directory'
-    | '/tools'
+    | '/jobs'
+    | '/offer'
     | '/packages'
     | '/pulse'
     | '/request'
+    | '/salons'
     | '/security'
+    | '/seo-engine'
     | '/services'
+    | '/skills'
+    | '/tools'
     | '/s/$service'
+    | '/salons/$slug'
     | '/p/$place/$service'
     | '/p/$place/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/agent'
     | '/analyze'
+    | '/clinics'
     | '/coverage'
     | '/desk'
     | '/directory'
-    | '/tools'
+    | '/jobs'
+    | '/offer'
     | '/packages'
     | '/pulse'
     | '/request'
+    | '/salons'
     | '/security'
+    | '/seo-engine'
     | '/services'
+    | '/skills'
+    | '/tools'
     | '/s/$service'
+    | '/salons/$slug'
     | '/p/$place/$service'
     | '/p/$place'
   id:
     | '__root__'
     | '/'
+    | '/agent'
     | '/analyze'
+    | '/clinics'
     | '/coverage'
     | '/desk'
     | '/directory'
-    | '/tools'
+    | '/jobs'
+    | '/offer'
     | '/packages'
     | '/pulse'
     | '/request'
+    | '/salons'
     | '/security'
+    | '/seo-engine'
     | '/services'
+    | '/skills'
+    | '/tools'
     | '/s/$service'
+    | '/salons/$slug'
     | '/p/$place/$service'
     | '/p/$place/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AgentRoute: typeof AgentRoute
   AnalyzeRoute: typeof AnalyzeRoute
+  ClinicsRoute: typeof ClinicsRoute
   CoverageRoute: typeof CoverageRoute
   DeskRoute: typeof DeskRoute
   DirectoryRoute: typeof DirectoryRoute
-  ToolsRoute: typeof ToolsRoute
+  JobsRoute: typeof JobsRoute
+  OfferRoute: typeof OfferRoute
   PackagesRoute: typeof PackagesRoute
   PulseRoute: typeof PulseRoute
   RequestRoute: typeof RequestRoute
+  SalonsRoute: typeof SalonsRouteWithChildren
   SecurityRoute: typeof SecurityRoute
+  SeoEngineRoute: typeof SeoEngineRoute
   ServicesRoute: typeof ServicesRoute
+  SkillsRoute: typeof SkillsRoute
+  ToolsRoute: typeof ToolsRoute
   SServiceRoute: typeof SServiceRoute
   PPlaceServiceRoute: typeof PPlaceServiceRoute
   PPlaceIndexRoute: typeof PPlaceIndexRoute
@@ -221,11 +324,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/agent': {
+      id: '/agent'
+      path: '/agent'
+      fullPath: '/agent'
+      preLoaderRoute: typeof AgentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/analyze': {
       id: '/analyze'
       path: '/analyze'
       fullPath: '/analyze'
       preLoaderRoute: typeof AnalyzeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clinics': {
+      id: '/clinics'
+      path: '/clinics'
+      fullPath: '/clinics'
+      preLoaderRoute: typeof ClinicsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/coverage': {
@@ -249,11 +366,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DirectoryRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/tools': {
-      id: '/tools'
-      path: '/tools'
-      fullPath: '/tools'
-      preLoaderRoute: typeof ToolsRouteImport
+    '/jobs': {
+      id: '/jobs'
+      path: '/jobs'
+      fullPath: '/jobs'
+      preLoaderRoute: typeof JobsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/offer': {
+      id: '/offer'
+      path: '/offer'
+      fullPath: '/offer'
+      preLoaderRoute: typeof OfferRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/packages': {
@@ -277,11 +401,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RequestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/salons': {
+      id: '/salons'
+      path: '/salons'
+      fullPath: '/salons'
+      preLoaderRoute: typeof SalonsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/security': {
       id: '/security'
       path: '/security'
       fullPath: '/security'
       preLoaderRoute: typeof SecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seo-engine': {
+      id: '/seo-engine'
+      path: '/seo-engine'
+      fullPath: '/seo-engine'
+      preLoaderRoute: typeof SeoEngineRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services': {
@@ -291,12 +429,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/skills': {
+      id: '/skills'
+      path: '/skills'
+      fullPath: '/skills'
+      preLoaderRoute: typeof SkillsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools': {
+      id: '/tools'
+      path: '/tools'
+      fullPath: '/tools'
+      preLoaderRoute: typeof ToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/s/$service': {
       id: '/s/$service'
       path: '/s/$service'
       fullPath: '/s/$service'
       preLoaderRoute: typeof SServiceRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/salons/$slug': {
+      id: '/salons/$slug'
+      path: '/$slug'
+      fullPath: '/salons/$slug'
+      preLoaderRoute: typeof SalonsSlugRouteImport
+      parentRoute: typeof SalonsRoute
     }
     '/p/$place/': {
       id: '/p/$place/'
@@ -315,18 +474,36 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface SalonsRouteChildren {
+  SalonsSlugRoute: typeof SalonsSlugRoute
+}
+
+const SalonsRouteChildren: SalonsRouteChildren = {
+  SalonsSlugRoute: SalonsSlugRoute,
+}
+
+const SalonsRouteWithChildren =
+  SalonsRoute._addFileChildren(SalonsRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AgentRoute: AgentRoute,
   AnalyzeRoute: AnalyzeRoute,
+  ClinicsRoute: ClinicsRoute,
   CoverageRoute: CoverageRoute,
   DeskRoute: DeskRoute,
   DirectoryRoute: DirectoryRoute,
-  ToolsRoute: ToolsRoute,
+  JobsRoute: JobsRoute,
+  OfferRoute: OfferRoute,
   PackagesRoute: PackagesRoute,
   PulseRoute: PulseRoute,
   RequestRoute: RequestRoute,
+  SalonsRoute: SalonsRouteWithChildren,
   SecurityRoute: SecurityRoute,
+  SeoEngineRoute: SeoEngineRoute,
   ServicesRoute: ServicesRoute,
+  SkillsRoute: SkillsRoute,
+  ToolsRoute: ToolsRoute,
   SServiceRoute: SServiceRoute,
   PPlaceServiceRoute: PPlaceServiceRoute,
   PPlaceIndexRoute: PPlaceIndexRoute,

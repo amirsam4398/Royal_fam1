@@ -2,20 +2,31 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { scopeForPath, categorizedWave, faNum, faRaw } from "@/lib/seo";
+import { directoryStylePhrases, aiAnswerPhrases } from "@/lib/directory-style";
 import { PAY } from "@/lib/pay";
 import { usePulse, writeMeta } from "@/lib/pulse";
 import { AGENT_EVENT, instagramAction, loadRuns, saveRun, shouldRun } from "@/lib/instagram-agent";
+import { loadTarget, pushTick, retrievePage, tickFromTarget } from "@/lib/page-watch";
+import { analyzeIgFacts, customersForPage, saveIgTick } from "@/lib/instagram-seo-geo";
+import { readLeads } from "@/lib/leads";
 
 const NAV = [
   { to: "/", label: "خانه" },
   { to: "/coverage", label: "پوشش" },
   { to: "/services", label: "خدمات" },
   { to: "/directory", label: "دایرکتوری" },
-  { to: "/tools", label: "ابزار پولی" },
+  { to: "/salons", label: "آگهی سالن" },
+  { to: "/clinics", label: "کلینیک" },
+  { to: "/jobs", label: "استخدام" },
+  { to: "/agent", label: "عامل اینستاگرام" },
   { to: "/pulse", label: "نبض سئو" },
+  { to: "/seo-engine", label: "موتور سئو" },
+  { to: "/skills", label: "مهارت‌ها" },
   { to: "/analyze", label: "تحلیل" },
   { to: "/security", label: "امنیت" },
   { to: "/packages", label: "تعرفه" },
+  { to: "/tools", label: "ابزار پولی" },
+  { to: "/offer", label: "پلن" },
   { to: "/desk", label: "میز کار" },
   { to: "/request", label: "درخواست" },
 ] as const;
@@ -31,16 +42,50 @@ export function PulseEngine() {
       const left = Math.ceil((100_000 - (now % 100_000)) / 1000);
       const scope = scopeForPath(pathname, slot);
       const board = categorizedWave(scope.place, slot);
-      const phrases = board.flatMap((group) => group.lines.map((line) => line.phrase));
+      const styled = [
+        ...directoryStylePhrases(scope.service.name, scope.place.name, scope.place.areas),
+        ...aiAnswerPhrases(scope.service.name, scope.place.name),
+      ];
+      const phrases = [...styled, ...board.flatMap((group) => group.lines.map((line) => line.phrase))];
       writeMeta("keywords", phrases.join("، "));
       writeMeta("royalfam-wave", String(slot));
       writeMeta("royalfam-live-description", phrases.slice(0, 3).join(" — "));
-      apply(slot, left, `${board[0]?.label ?? "بهترین"}: ${phrases[0] ?? ""}`);
+      apply(slot, left, `${board[0]?.label ?? "لوکس"}: ${phrases[0] ?? ""}`);
     };
     tick();
     const id = window.setInterval(tick, 1000);
     return () => window.clearInterval(id);
   }, [pathname, apply]);
+
+  useEffect(() => {
+    const watch = () => {
+      const target = loadTarget();
+      if (!target || document.visibilityState === "hidden") return;
+      pushTick(tickFromTarget(target));
+      const pack = retrievePage(target.handle, target.district);
+      const report = analyzeIgFacts({
+        handle: pack.handle,
+        known: Boolean(pack.mine),
+        name: pack.mine?.name ?? "",
+        phone: pack.mine?.phone ?? "",
+        neighborhood: pack.mine?.neighborhood ?? pack.placeName,
+        district: pack.district,
+        lat: pack.center?.lat ?? "",
+        lon: pack.center?.lon ?? "",
+        phraseCount: pack.phrases.length,
+        caption: pack.phrases[0] ?? "",
+      });
+      const waiting = customersForPage(readLeads(), {
+        handle: pack.handle,
+        name: pack.mine?.name ?? "",
+        neighborhood: pack.mine?.neighborhood ?? pack.placeName,
+        district: pack.district,
+      }).length;
+      saveIgTick({ at: Date.now(), handle: pack.handle, score: report.score, district: pack.district, waiting });
+    };
+    const id = window.setInterval(watch, 100_000);
+    return () => window.clearInterval(id);
+  }, []);
 
   useEffect(() => {
     const pass = () => {
@@ -191,8 +236,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <Link to="/request" className="mt-3 block text-sm text-ink">
               ثبت درخواست
             </Link>
-            <Link to="/analyze" className="mt-1 block text-sm text-ink">
-              تحلیل پیج
+            <Link to="/offer" className="mt-1 block text-sm text-ink">
+              پلن و توکن
             </Link>
             <Link to="/security" className="mt-1 block text-sm text-ink">
               امنیت

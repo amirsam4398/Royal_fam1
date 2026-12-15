@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { getPlace, getService, relatedServices, siblingPlaces, tierLabel } from "@/data/catalog";
 import { Shell } from "@/components/shell";
+import { ReputationPanel } from "@/components/reputation-panel";
 import { usePulse } from "@/lib/pulse";
 import { landingCopy, pageSeo, wavePhrases } from "@/lib/seo";
 
@@ -74,6 +75,19 @@ function LandingPage() {
                 {paragraph}
               </p>
             ))}
+            <h2 className="pt-2 text-lg font-semibold">پرسش همین محدوده</h2>
+            <dl className="grid gap-3">
+              {place.areas.map((area) => (
+                <div key={area}>
+                  <dt className="font-medium">
+                    {service.name} در {area} همین صفحه است؟
+                  </dt>
+                  <dd className="text-sm text-muted">
+                    بله. {area} جزو {place.name} است و درخواست {service.name} از همین صفحه به فرم نوبت می‌رود.
+                  </dd>
+                </div>
+              ))}
+            </dl>
             <h2 className="pt-2 text-lg font-semibold">خوشهٔ این موج</h2>
             <ul className="flex flex-wrap gap-2">
               {phrases.map((phrase) => (
@@ -102,6 +116,12 @@ function LandingPage() {
             </Link>
           </aside>
         </div>
+        {service.tier === 1 || service.tier === 2 ? (
+          <ReputationPanel
+            target={`place:${place.slug}:${service.slug}`}
+            title={`نمونه کار و ستارهٔ ${service.name} در ${place.name}. تا ثبت نشود خالی می‌ماند.`}
+          />
+        ) : null}
         <section className="mt-12">
           <h2 className="text-xl font-semibold">خدمت‌های نزدیک</h2>
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">

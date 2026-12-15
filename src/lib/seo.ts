@@ -1,7 +1,8 @@
 import { places, services, servicesOf, tierLabel, type Place, type Service } from "@/data/catalog";
+import { directoryStylePhrases } from "@/lib/directory-style";
 
 export const INTENTS = [
-  "بهترین",
+  "محله",
   "قیمت",
   "نوبت",
   "نزدیک من",
@@ -95,7 +96,7 @@ export function stablePhrases(service: Service, place: Place) {
 }
 
 export const PULSE_GROUPS = [
-  { id: "best", label: "بهترین", intents: ["بهترین", "لوکس", "ویژه", "عروس"] },
+  { id: "best", label: "لوکس", intents: ["لوکس", "ویژه", "عروس", "مخصوص خانم‌ها"] },
   { id: "book", label: "نوبت و قیمت", intents: ["نوبت", "قیمت", "رزرو", "نوبت آنلاین", "تخفیف", "ارزان"] },
   { id: "near", label: "نزدیک و آدرس", intents: ["نزدیک من", "آدرس", "تلفن", "فوری", "شبانه‌روزی"] },
   { id: "social", label: "اینستاگرام و سئو", intents: ["اینستاگرام", "پیج اینستاگرام", "سئو گوگل", "تبلیغات محلی", "جذب مشتری", "محتوا"] },
@@ -137,7 +138,7 @@ export function pageSeo(service: Service, place: Place) {
   return {
     title,
     description,
-    keywords: stablePhrases(service, place).join("، "),
+    keywords: [...stablePhrases(service, place), ...directoryStylePhrases(service.name, place.name, place.areas)].join("، "),
   };
 }
 
